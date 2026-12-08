@@ -24,6 +24,30 @@
           "value": "这道题检验排除三角形是否足以使上 $3$-星形成数等于 $3$-独立数，比较外部顶点的覆盖条件与内部顶点的度数限制所对应的两个最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph is included. The empty set is 3-independent, and the whole vertex set is star-forming, so both families whose cardinalities are maximized are nonempty.",
+        "correspondence": {
+          "conclusion": "wishpool_target_prop is the universal equality β₃(G) = SF₃(G).",
+          "correspondence": "The two published language versions and the exact formal target agree with the source on the graph class, the parameter 3, the two maxima, membership of the outside vertex, and inclusion-minimality.",
+          "definitions": "Induced degrees are counted by filtering the selected set. The star certificate specifies its center, three leaves and the occurrence of the outside vertex. Finite maxima implement both invariants.",
+          "hypotheses": "The quantifier covers every finite simple triangle-free graph. Fin n represents its vertex set after relabeling.",
+          "reviewer": "site-review-FShJuuci76vWCVASmAhOk-UzoOSQgOPSQL4dLKcmBbY",
+          "scope": "Problem 7.3 is a separate target from Conjecture 7.2 at k = 2, Proposition 7.1 at k = 4, and the bipartite, chain-graph and grid assertions.",
+          "source_statement": "arXiv:2610.03785v2, §7 Problem 7.3, printed and PDF p. 9. §§1–2 and Lemma 2.2 fix the graph convention and both parameter definitions."
+        },
+        "dependencies": "Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Separately checked the definitions at TrureTuring 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+        "domains": "Finite simple undirected graphs on arbitrary vertex sets, represented up to relabeling by Fin n, with triangle-free adjacency.",
+        "evidence": {
+          "audit_sha256": "ba22bb9c493e1363c461374bb003ab9db2da5e88e0213fa398d183a226364731",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7b92b33c4216b7c8862b56d3aba863fbd57ca141569d17a971765cbb9a200cf1"
+        },
+        "nonvacuity": "There are triangle-free graphs with and without the equality. The ten-vertex counterexample yields a strict gap.",
+        "preparer": "site-publication-face8cfa087f0ac26808d4af0ff15ba537276e8c",
+        "reviewer": "site-review-FShJuuci76vWCVASmAhOk-UzoOSQgOPSQL4dLKcmBbY",
+        "source_sha256": "940c8ae54dc9c31305b2f0afa5f75df68fcbd74a8aaad8686c9d72af52951134",
+        "target_digest": "885dd813da06b5e25e42416d449a9a0ea25448db30ffbabf9dc23479e5a8e8a2"
+      },
       "source": {
         "authors": [
           "Rafik Sahbi"
@@ -34,7 +58,7 @@
         "revision": "face8cfa087f0ac26808d4af0ff15ba537276e8c",
         "sha256": "940c8ae54dc9c31305b2f0afa5f75df68fcbd74a8aaad8686c9d72af52951134"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "885dd813da06b5e25e42416d449a9a0ea25448db30ffbabf9dc23479e5a8e8a2"
     }
   }

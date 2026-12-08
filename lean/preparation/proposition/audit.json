@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes n = 0, isolated vertices, disconnected graphs and triangle-free graphs with odd cycles.",
+      "clause": "graph-domain",
+      "conclusion": "The two invariants are compared for each graph in this domain.",
+      "definitions": "SimpleGraph gives symmetric and irreflexive adjacency, and CliqueFree 3 excludes three pairwise adjacent vertices.",
+      "dependencies": "Mathlib provides the SimpleGraph type and the predicate CliqueFree.",
+      "hypotheses": "Triangle-freeness is the graph hypothesis. Decidable adjacency is available classically and allows finite filtering.",
+      "nonvacuity": "Edgeless graphs and the ten-vertex witness both satisfy the hypothesis.",
+      "quantifiers": "The equality ranges over all finite simple graphs with no triangle. Every finite vertex set is equivalent to Fin n for its cardinality n.",
+      "scope_and_credit": "Rafik Sahbi, arXiv:2610.03785v2, §1 and Problem 7.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set always passes, so the finite maximum is attained, including on the empty graph.",
+      "clause": "three-independence",
+      "conclusion": "betaThree is the maximum cardinality with induced degree at most two at every vertex.",
+      "definitions": "Filtering I by adjacency to v counts exactly the neighbors of v in the induced graph.",
+      "dependencies": "Mathlib finite filtering, powersets and natural-number suprema. The specialization agrees with the pinned IsKIndependent and beta.",
+      "hypotheses": "The value k is fixed to 3 by Problem 7.3.",
+      "nonvacuity": "The full set passes in graphs of maximum degree at most two. It can fail at degree three.",
+      "quantifiers": "The degree test runs over every vertex in I. The outer maximum ranges over all passing vertex sets.",
+      "scope_and_credit": "Sahbi §1 uses k-independence, credited there to Fink and Jacobson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole vertex set satisfies the outside-vertex condition. Isolated vertices cannot be certified outside S.",
+      "clause": "three-star-formation",
+      "conclusion": "IsThreeStarForming expresses the outside-vertex property for K₁,₃.",
+      "definitions": "The required edges join the distinct center to each leaf. The tested vertex belongs to that copy, either as center or as a leaf. Definition 2.1 and Lemma 2.2 use an ordinary subgraph copy.",
+      "dependencies": "Mathlib finite sets and adjacency. The specialization agrees with the pinned IsStarForming.",
+      "hypotheses": "The star lies in the induced ambient graph on S ∪ {v}. There is no requirement of a common certificate for multiple outside vertices.",
+      "nonvacuity": "A three-leaf star certifies its center when all leaves are in S and can certify a missing leaf when the center and other leaves are in S.",
+      "quantifiers": "Each vertex outside S has its own center and three distinct leaves inside the extension of S by that vertex.",
+      "scope_and_credit": "Sahbi Definition 2.1 and Lemma 2.2. The k-star-forming terminology is credited to Chellali and Favaron.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the empty graph the empty set is inclusion-minimal and the maximum is zero.",
+      "clause": "upper-three-star-forming-number",
+      "conclusion": "sfThree is the upper 3-star-forming number of the graph.",
+      "definitions": "The conjunction imposes both star formation and inclusion-minimality. The natural-number supremum over the finite family computes its maximum cardinality.",
+      "dependencies": "Mathlib proper subsets, finite powersets and suprema. The specialization agrees with the pinned IsMinimalStarForming and SF.",
+      "hypotheses": "The finite whole vertex set is star-forming, so some member of the family is inclusion-minimal.",
+      "nonvacuity": "The finite descent from the whole vertex set gives a minimal set in every graph.",
+      "quantifiers": "For each proposed minimal set, test every proper subset. The maximum ranges over all sets that pass.",
+      "scope_and_credit": "Sahbi specifies both inclusion-minimality and the upper cardinality in §2, Definition 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the empty graph both sides are zero. The original question includes graphs of arbitrary finite order.",
+      "clause": "original-equality",
+      "conclusion": "The frozen target asserts equality. A triangle-free graph with unequal values proves its negation.",
+      "definitions": "The parameters are the two cardinality maxima defined in §§1–2, both specialized to 3.",
+      "dependencies": "The frozen target and local disproof use Mathlib. The checked upstream definitions supply an independently compiled correspondence at k = 3.",
+      "hypotheses": "The problem imposes triangle-freeness and the general finite simple graph convention.",
+      "nonvacuity": "The compiled disproof exhibits a ten-vertex graph with betaThree ≤ 7 and sfThree ≥ 8.",
+      "quantifiers": "The displayed equality is universally quantified over the finite simple triangle-free domain.",
+      "scope_and_credit": "Rafik Sahbi posed this question in v2 on 6 October 2026. The ten-vertex witness is supplied by this import.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7b92b33c4216b7c8862b56d3aba863fbd57ca141569d17a971765cbb9a200cf1",
+  "repository": "lean4human/L4H-20261208-130027-3491-SahbiTriangleFreeThreeStarFormation",
+  "reviewer_operation": "site-review-FShJuuci76vWCVASmAhOk-UzoOSQgOPSQL4dLKcmBbY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the v2 article, including §§1–2, §7 and the neighboring questions, with the original publication request, both language versions, and the manuscript and Target.lean at the review's immutable revision. The v2 title page identifies Rafik Sahbi as the sole author and contains the dated version stamp. The original question is present at the cited HTML anchor and on PDF p. 9. The earlier v1 has a different scope and asks no such question. The later withdrawal history supplies no answer to Problem 7.3. Each mathematical clause agrees with the original. The fixed TrureTuring definitions were independently elaborated and compared at k = 3. The exact disproof was built against the downloaded target and establishes its negation.",
+  "source_digest": "940c8ae54dc9c31305b2f0afa5f75df68fcbd74a8aaad8686c9d72af52951134",
+  "target_id": "proposition"
+}
