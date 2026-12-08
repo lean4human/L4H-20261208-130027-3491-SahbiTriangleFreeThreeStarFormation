@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every finite triangle-free simple graph $G$?",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.CliqueFree 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maximum size of a vertex set $I\\subseteq V(G)$ in whose induced subgraph $G[I]$ every vertex has degree less than $3$",
+      "id": "three-independence",
+      "lean_fragment": "∀ v ∈ I, (I.filter (G.Adj v)).card < 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set $S$ is 3-star-forming if for each $v\\in V(G)\\setminus S$, the induced subgraph $G[S\\cup\\{v\\}]$ contains a copy of $K_{1,3}$ containing $v$ as its center or a leaf. The copy is an ordinary subgraph.",
+      "id": "three-star-formation",
+      "lean_fragment": "∀ v, v ∉ S → ∃ (c : Fin n) (L : Finset (Fin n)), L.card = 3 ∧ c ∉ L ∧\n    insert c L ⊆ insert v S ∧ (∀ ℓ ∈ L, G.Adj c ℓ) ∧ v ∈ insert c L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The upper 3-star-forming number $SF_3(G)$ is the maximum size of a 3-star-forming set with no proper 3-star-forming subset.",
+      "id": "upper-three-star-forming-number",
+      "lean_fragment": "Sahbi73.IsThreeStarForming G S ∧\n    ∀ T : Finset (Fin n), T ⊂ S → ¬ Sahbi73.IsThreeStarForming G T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\beta_3(G)=SF_3(G)$ hold for every finite triangle-free simple graph $G$?",
+      "id": "original-equality",
+      "lean_fragment": "G.CliqueFree 3 → Sahbi73.betaThree G = Sahbi73.sfThree G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-face8cfa087f0ac26808d4af0ff15ba537276e8c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition compares 3-independence with upper 3-star formation for every finite triangle-free simple graph. The import's counterexample has ten vertices and satisfies β₃(G) ≤ 7 < 8 ≤ SF₃(G).",
+      "credit": "Rafik Sahbi posed Problem 7.3 in Upper k-Star-Forming Sets, k-Independence, and Upper Domination, arXiv:2610.03785v2, 6 October 2026, §7, p. 9. Sections 1–2 credit prior work on both parameters. The frozen target and the formal ten-vertex disproof are Lean4Human import contributions.",
+      "motivation": "Sahbi studies equality in the inequality βₖ(G) ≤ SFₖ(G). Section 7 gives a triangle-free counterexample at k = 4 and asks separately about the low-order cases. Problem 7.3 fixes k = 3.",
+      "statement": "Does $\\beta_3(G)=SF_3(G)$ hold for every finite triangle-free simple graph $G$?",
+      "title": "Sahbi’s Problem 7.3 on 3-Independence and Upper 3-Star Formation in Triangle-Free Graphs"
+    },
+    "zh": {
+      "contribution": "冻结命题比较每个有限无三角简单图的 3-独立数和上 3-星形成数。此次导入给出的十顶点反例满足 β₃(G) ≤ 7 < 8 ≤ SF₃(G)。",
+      "credit": "Rafik Sahbi 于 2026 年 10 月 6 日在《上 k-星形成集、k-独立性与上支配》arXiv:2610.03785v2 第 7 节第 9 页提出问题 7.3。第 1 至 2 节给出两个参数的已有工作。冻结 Lean 目标和十顶点反例的形式化来自 Lean4Human 本次导入。",
+      "motivation": "Sahbi 研究何时在不等式 βₖ(G) ≤ SFₖ(G) 中取等。论文第 7 节给出 k = 4 的无三角反例，并分别提出较小参数的情形。问题 7.3 固定 k = 3。",
+      "statement": "每个有限无三角简单图 $G$ 都满足 $\\beta_3(G)=SF_3(G)$ 吗？",
+      "title": "Sahbi 问题 7.3：无三角图的 3-独立数与上 3-星形成数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-130027-3491-SahbiTriangleFreeThreeStarFormation",
+  "review_scope": {
+    "boundary_cases": "The empty graph is included. The empty set is 3-independent, and the whole vertex set is star-forming, so both families whose cardinalities are maximized are nonempty.",
+    "correspondence": {
+      "conclusion": "wishpool_target_prop is the universal equality β₃(G) = SF₃(G).",
+      "correspondence": "The two published language versions and the exact formal target agree with the source on the graph class, the parameter 3, the two maxima, membership of the outside vertex, and inclusion-minimality.",
+      "definitions": "Induced degrees are counted by filtering the selected set. The star certificate specifies its center, three leaves and the occurrence of the outside vertex. Finite maxima implement both invariants.",
+      "hypotheses": "The quantifier covers every finite simple triangle-free graph. Fin n represents its vertex set after relabeling.",
+      "reviewer": "site-review-FShJuuci76vWCVASmAhOk-UzoOSQgOPSQL4dLKcmBbY",
+      "scope": "Problem 7.3 is a separate target from Conjecture 7.2 at k = 2, Proposition 7.1 at k = 4, and the bipartite, chain-graph and grid assertions.",
+      "source_statement": "arXiv:2610.03785v2, §7 Problem 7.3, printed and PDF p. 9. §§1–2 and Lemma 2.2 fix the graph convention and both parameter definitions."
+    },
+    "dependencies": "Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Separately checked the definitions at TrureTuring 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+    "domains": "Finite simple undirected graphs on arbitrary vertex sets, represented up to relabeling by Fin n, with triangle-free adjacency.",
+    "nonvacuity": "There are triangle-free graphs with and without the equality. The ten-vertex counterexample yields a strict gap.",
+    "preparer": "site-publication-face8cfa087f0ac26808d4af0ff15ba537276e8c",
+    "reviewer": "site-review-FShJuuci76vWCVASmAhOk-UzoOSQgOPSQL4dLKcmBbY",
+    "source_sha256": "940c8ae54dc9c31305b2f0afa5f75df68fcbd74a8aaad8686c9d72af52951134",
+    "target_digest": "885dd813da06b5e25e42416d449a9a0ea25448db30ffbabf9dc23479e5a8e8a2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafik Sahbi"
+    ],
+    "locator": "§7, Problem 7.3, printed and PDF p. 9.",
+    "path": "README.md",
+    "prior_credit": "Rafik Sahbi posed the equality in v2, Problem 7.3. The formal parameters agree with the finite graph definitions in TrureTuring’s StarForming foundations. Rafik Sahbi 在 v2 问题 7.3 提出该等式。形式化参数与 TrureTuring 的 StarForming 基础定义一致。",
+    "revision": "face8cfa087f0ac26808d4af0ff15ba537276e8c",
+    "sha256": "940c8ae54dc9c31305b2f0afa5f75df68fcbd74a8aaad8686c9d72af52951134"
+  },
+  "source_digest": "940c8ae54dc9c31305b2f0afa5f75df68fcbd74a8aaad8686c9d72af52951134",
+  "sources": {
+    "README.md": {
+      "sha256": "940c8ae54dc9c31305b2f0afa5f75df68fcbd74a8aaad8686c9d72af52951134"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Finset.Max\n\n/-- Each vertex of the induced subgraph on `I` has degree less than three. -/\ndef Sahbi73.IsThreeIndependent {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (I : Finset (Fin n)) : Prop :=\n  ∀ v ∈ I, (I.filter (G.Adj v)).card < 3\n\ninstance {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (I : Finset (Fin n)) : Decidable (Sahbi73.IsThreeIndependent G I) :=\n  inferInstanceAs (Decidable (∀ v ∈ I, (I.filter (G.Adj v)).card < 3))\n\n/-- The maximum size of a 3-independent set. -/\ndef Sahbi73.betaThree {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : ℕ :=\n  (Finset.univ.powerset.filter (Sahbi73.IsThreeIndependent G)).sup Finset.card\n\n/-- For each outside vertex `v`, a three-leaf star in `S ∪ {v}` contains `v`. -/\ndef Sahbi73.IsThreeStarForming {n : ℕ} (G : SimpleGraph (Fin n))\n    (S : Finset (Fin n)) : Prop :=\n  ∀ v, v ∉ S → ∃ (c : Fin n) (L : Finset (Fin n)), L.card = 3 ∧ c ∉ L ∧\n    insert c L ⊆ insert v S ∧ (∀ ℓ ∈ L, G.Adj c ℓ) ∧ v ∈ insert c L\n\n/-- Inclusion-minimality of a 3-star-forming set. -/\ndef Sahbi73.IsMinimalThreeStarForming {n : ℕ} (G : SimpleGraph (Fin n))\n    (S : Finset (Fin n)) : Prop :=\n  Sahbi73.IsThreeStarForming G S ∧\n    ∀ T : Finset (Fin n), T ⊂ S → ¬ Sahbi73.IsThreeStarForming G T\n\n/-- The maximum size of an inclusion-minimal 3-star-forming set. -/\nnoncomputable def Sahbi73.sfThree {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ := by\n  classical\n  exact (Finset.univ.powerset.filter (Sahbi73.IsMinimalThreeStarForming G)).sup Finset.card\n\n/-- Sahbi's Problem 7.3, arXiv:2610.03785v2, p. 9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.CliqueFree 3 → Sahbi73.betaThree G = Sahbi73.sfThree G\n",
+    "state": "preparing",
+    "target_digest": "885dd813da06b5e25e42416d449a9a0ea25448db30ffbabf9dc23479e5a8e8a2"
+  },
+  "target_id": "proposition"
+}
