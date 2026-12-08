@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-130027-3491-SahbiTriangleFreeThreeStarFormation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does $\\beta_3(G)=SF_3(G)$ hold for every finite triangle-free simple graph $G$?",
+          "title": "Sahbi’s Problem 7.3 on 3-Independence and Upper 3-Star Formation in Triangle-Free Graphs",
+          "value": "The question tests whether excluding triangles forces the upper $3$-star-forming number to equal the $3$-independence number. The two maxima compare a covering condition for outside vertices with an internal degree bound."
+        },
+        "zh": {
+          "statement": "每个有限无三角简单图 $G$ 都满足 $\\beta_3(G)=SF_3(G)$ 吗？",
+          "title": "Sahbi 问题 7.3：无三角图的 3-独立数与上 3-星形成数",
+          "value": "这道题检验排除三角形是否足以使上 $3$-星形成数等于 $3$-独立数，比较外部顶点的覆盖条件与内部顶点的度数限制所对应的两个最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafik Sahbi"
+        ],
+        "locator": "§7, Problem 7.3, printed and PDF p. 9.",
+        "path": "README.md",
+        "prior_credit": "Rafik Sahbi posed the equality in v2, Problem 7.3. The formal parameters agree with the finite graph definitions in TrureTuring’s StarForming foundations. Rafik Sahbi 在 v2 问题 7.3 提出该等式。形式化参数与 TrureTuring 的 StarForming 基础定义一致。",
+        "revision": "face8cfa087f0ac26808d4af0ff15ba537276e8c",
+        "sha256": "940c8ae54dc9c31305b2f0afa5f75df68fcbd74a8aaad8686c9d72af52951134"
+      },
+      "state": "preparing",
+      "target_digest": "885dd813da06b5e25e42416d449a9a0ea25448db30ffbabf9dc23479e5a8e8a2"
+    }
+  }
 }
